@@ -49,8 +49,10 @@ export function diffJsonl(
   afterRows: Row[],
   key = "id",
   beforeLabel = "before.jsonl",
-  afterLabel = "after.jsonl"
+  afterLabel = "after.jsonl",
+  ignoreFields: string[] = []
 ): JsonlDiffReport {
+  const ignore = new Set(ignoreFields.map((s) => s.trim()).filter(Boolean));
   const bMap = new Map<string, Row>();
   const aMap = new Map<string, Row>();
 
@@ -76,7 +78,7 @@ export function diffJsonl(
     }
     if (!br || !ar) continue;
 
-    const fields = [...new Set([...Object.keys(br), ...Object.keys(ar)])].sort();
+    const fields = [...new Set([...Object.keys(br), ...Object.keys(ar)])].filter((f) => !ignore.has(f)).sort();
     const changes: FieldDiff[] = [];
     for (const field of fields) {
       if (stable(br[field]) !== stable(ar[field])) {

@@ -1,6 +1,6 @@
 {
   "name": "@farryq/jsonldiff",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Zero-dependency keyed JSONL diff CLI for AI eval datasets & prediction logs — shows added, removed & changed rows, field-level deltas, Markdown PR tables & CI gates.",
   "type": "module",
   "license": "MIT",
