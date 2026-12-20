@@ -1,0 +1,35 @@
+name: "jsonldiff — Keyed JSONL Diff"
+description: "Diff two JSONL files by key field and detect added, removed, or changed rows in CI."
+author: "farryq"
+branding:
+  icon: "columns"
+  color: "purple"
+
+inputs:
+  before:
+    description: "Baseline JSONL file"
+    required: true
+  after:
+    description: "Candidate JSONL file"
+    required: true
+  key:
+    description: "Row key field name"
+    required: false
+    default: "id"
+  fail-on-diff:
+    description: "Fail workflow if any differences are detected (true/false)"
+    required: false
+    default: "false"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run jsonldiff
+      shell: bash
+      run: |
+        ARGS=("${{ inputs.before }}" "${{ inputs.after }}" "--key" "${{ inputs.key }}")
+        if [ "${{ inputs.fail-on-diff }}" = "true" ]; then
+          ARGS+=(--ci)
+        fi
+        npx -y @farryq/jsonldiff "${ARGS[@]}" --format markdown >> "$GITHUB_STEP_SUMMARY" || true
+        npx -y @farryq/jsonldiff "${ARGS[@]}"
